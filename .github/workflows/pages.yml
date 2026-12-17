@@ -1,0 +1,54 @@
+# Publishes the app/ folder to GitHub Pages on every push to main, with the Crumbs food log
+# from crumbs/ at <site>/crumbs/. Only the apps' code is published: notes and food logs
+# never live in this repository.
+name: Publish app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every script parses
+        run: node tools/check-syntax.mjs
+      - name: Unit tests
+        run: node --test tests/unit/*.test.mjs
+      - name: Offline file list is current (run "npm run stamp" if this fails)
+        run: node tools/stamp-sw.mjs --check
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Put both apps in one site folder
+        run: |
+          mkdir -p _site
+          cp -R app/. _site/
+          mkdir -p _site/crumbs
+          cp -R crumbs/. _site/crumbs/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

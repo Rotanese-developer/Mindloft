@@ -1,0 +1,15 @@
+{
+  "name": "mindloft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private, offline-first second brain (PWA). No dependencies.",
+  "scripts": {
+    "start": "node tests/helpers/serve.mjs 8080",
+    "check": "node tools/check-syntax.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "stamp": "node tools/stamp-sw.mjs",
+    "e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
+    "test:all": "node tools/check-syntax.mjs && node --test tests/unit/*.test.mjs && node --test --test-concurrency=1 tests/e2e/*.test.mjs && node tools/stamp-sw.mjs --check"
+  }
+}
