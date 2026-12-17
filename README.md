@@ -6,26 +6,6 @@ Mindloft is an original app. It isn't affiliated with Capacities, it uses no cod
 
 ---
 
-## Also in this repository: Crumbs, a quick food log
-
-**Crumbs** (in `crumbs/`) is a separate small app for logging what you eat *when you eat it*, so you don't have to rebuild the whole day from memory at night before entering it in MyFitnessPal.
-
-- **Two taps to log:** about 1,090 foods with icons, in 31 categories (fruit, vegetables, bread, rice and pasta, meat, fish, eggs, dairy, snacks, chocolate and candy, desserts, drinks, alcohol, fast food, dishes from Asia, India, Latin America, the Middle East, Africa and Europe, sauces, and **seasonings, herbs and spices**). Search forgives typos. Anything missing can be typed in or saved as your own food with an icon.
-- **Seasonings and extras without extra work:** the portion sheet asks "Anything on it or with it?" and suggests what fits the food (salt, pepper, olive oil and garlic powder for chicken; creamer and sugar for coffee; dressing and croutons for a salad). Tap to add, adjust the amount (a pinch, a tsp, a tbsp), or search all 62 seasonings. Each one is logged as its own entry, tucked under its food. Next time, **Same as last time** adds them in one tap.
-- **Portions you can picture:** oz, slices, pieces, cups, grams, handfuls, cans and more. Every amount shows a conversion and a picture ("3 oz ≈ 85 g · about your palm (a deck of cards)"), and **Use your hand** sets it for you: fist ≈ 1 cup, palm ≈ 3 oz of meat, thumb ≈ 1 tbsp, thumb tip ≈ 1 tsp. It remembers how much you usually have.
-- **Less tapping for what you eat often:** "Usually at lunch" shows what you've had at this meal before. **Your meals** saves a whole meal from the Today screen; one tap logs it again, and you untick anything you skipped. An optional one-tap setting logs your usual amount straight away.
-- **Hints while you still remember:** when you open Crumbs after a quiet few hours it asks "3 hours since your chicken breast. Anything since?", with one-tap drink, snack, sweet and fruit links.
-- **Evening memory check:** your "regulars" that are missing today (one tap adds the usual amount), prompts for the things people most often forget (drinks, sweets, snacks, sauces, oil and seasonings, bites and tastes), gaps in your day, and cues to picture where you were, plus checking your photos and bank app.
-- **MyFitnessPal checklist:** the day is grouped like your diary (Breakfast, Lunch, Dinner, Snacks), ounces show grams, and you tick each item off as you enter it. An optional number on the app icon counts what isn't entered yet.
-- **Reminders that carry hints:** Crumbs writes reminder text from what you usually eat ("Usually: burrito bowl. Oil, butter, sauce, dressing or seasoning on it? A drink with it?"). Add it to Calendar as daily events with alerts, or copy it into the Reminders app. The app shows how.
-- **Your data stays on the phone.** It works offline, has backup and restore and a CSV export, and has no account and no tracking. It isn't affiliated with MyFitnessPal.
-
-**Install:** Crumbs is published at **https://rotanese-developer.github.io/Mindloft/crumbs/** by the "Publish app" action whenever `main` changes. Open it in Safari, then tap **Share → Add to Home Screen → Add**. It installs as its own app next to Mindloft and keeps separate data. Always open it from the Home Screen icon: Safari and the icon keep separate copies of your data.
-
-Why it works this way, with sources: [`docs/CRUMBS-RESEARCH-REPORT.md`](docs/CRUMBS-RESEARCH-REPORT.md).
-
----
-
 ## What's in it
 
 | Area | What you get |
@@ -208,14 +188,14 @@ In Shortcuts, add **URL**, then **Open URLs**. You can run the shortcut from the
 
 ## For developers
 
-There's no build step and there are no dependencies: plain HTML, CSS and JavaScript modules in `app/` (Mindloft) and `crumbs/` (Crumbs, published at `/crumbs/`).
+There's no build step and there are no dependencies: plain HTML, CSS and JavaScript modules in `app/`.
 
 ```bash
-npm start            # serve app/ at http://127.0.0.1:8080/ and crumbs/ at /crumbs/
+npm start            # serve app/ at http://127.0.0.1:8080/
 npm run check        # every script parses as a module
 npm test             # unit tests (Node's built-in test runner)
 npm run e2e          # browser tests (needs Playwright with Chromium installed)
-npm run stamp        # after changing anything in app/ or crumbs/: update the offline file lists
+npm run stamp        # after changing anything in app/: update the offline file list
 npm run test:all     # everything above, in order
 ```
 
@@ -226,5 +206,3 @@ The GitHub Action runs the syntax check, the unit tests and the offline-list che
 - `app/js/views`: one file per screen.
 - `docs/QA-REPORT.md`: what was tested, how, and what wasn't.
 - `docs/RESEARCH-REPORT.md`: platform, legal/IP and privacy research.
-- `crumbs/js`: `catalog.js` (the food list), `units.js` (portions), `logic.js` (search, days, memory check, export, backup merge; unit-tested), `db.js`, `ui.js`, `main.js` (screens). Tests: `tests/unit/crumbs-*.test.mjs`, `tests/e2e/crumbs.test.mjs`.
-- `docs/CRUMBS-RESEARCH-REPORT.md`: research behind Crumbs (memory, paper vs app, reminders, habits) with sources and confidence levels.

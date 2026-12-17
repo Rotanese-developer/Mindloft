@@ -1,6 +1,5 @@
-# Publishes the app/ folder to GitHub Pages on every push to main, with the Crumbs food log
-# from crumbs/ at <site>/crumbs/. Only the apps' code is published: notes and food logs
-# never live in this repository.
+# Publishes the app/ folder to GitHub Pages on every push to main.
+# Only the app's code is published: notes never live in this repository.
 name: Publish app
 
 on:
@@ -41,12 +40,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Put both apps in one site folder
+      - name: Put the app in the site folder
         run: |
           mkdir -p _site
           cp -R app/. _site/
-          mkdir -p _site/crumbs
-          cp -R crumbs/. _site/crumbs/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

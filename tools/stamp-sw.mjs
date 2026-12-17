@@ -1,14 +1,14 @@
-// Writes the list of app files and a content hash into each app's sw.js (app/ and crumbs/).
-// Any change to any file of an app gives that app a new VERSION, so installed copies update.
+// Writes the list of app files and a content hash into app/sw.js.
+// Any change to any file of the app gives it a new VERSION, so installed copies update.
 //   node tools/stamp-sw.mjs          (write)
-//   node tools/stamp-sw.mjs --check  (exit 1 if a sw.js is out of date)
+//   node tools/stamp-sw.mjs --check  (exit 1 if sw.js is out of date)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const APPS = ['app', 'crumbs'];
+const APPS = ['app'];
 const SKIP = new Set(['sw.js']);
 const check = process.argv.includes('--check');
 let stale = 0;

@@ -6,11 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const appRoot = path.join(repo, 'app');
-const crumbsRoot = path.join(repo, 'crumbs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
 // base: serve the app under a sub-folder (e.g. '/mindloft/', as GitHub Pages does).
-// The Crumbs app is served at <base>crumbs/, the way the Pages workflow publishes it.
 export function serve(port = 0, { base = '/' } = {}) {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -19,12 +17,9 @@ export function serve(port = 0, { base = '/' } = {}) {
       if (!p.startsWith(base)) { res.writeHead(404); res.end('not found'); return; }
       p = '/' + p.slice(base.length);
     }
-    if (p === '/crumbs') { res.writeHead(301, { Location: base + 'crumbs/' }); res.end(); return; }
-    let root = appRoot;
-    if (p.startsWith('/crumbs/')) { root = crumbsRoot; p = p.slice('/crumbs'.length); }
     if (p.endsWith('/')) p += 'index.html';
-    const file = path.join(root, p);
-    if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
+    const file = path.join(appRoot, p);
+    if (!file.startsWith(appRoot + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     fs.createReadStream(file).pipe(res);
   });
@@ -33,5 +28,5 @@ export function serve(port = 0, { base = '/' } = {}) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { url } = await serve(Number(process.argv[2]) || 8080);
-  console.log('Mindloft at ' + url + '\nCrumbs at ' + url + 'crumbs/');
+  console.log('Mindloft at ' + url);
 }

@@ -13,12 +13,11 @@ export const pw = loadPlaywright();
 /**
  * @param {{ phone?: boolean, dark?: boolean, offlineSW?: boolean }} opts
  * phone: emulate an iPhone-sized touch screen (Chromium with iPhone viewport + UA).
- * app: 'crumbs' opens the Crumbs food log (served at <base>crumbs/) instead of Mindloft.
  */
-export async function openApp({ phone = false, dark = false, permissions = [], args = [], base = '/', timezoneId, clockTime, app = 'mindloft' } = {}) {
+export async function openApp({ phone = false, dark = false, permissions = [], args = [], base = '/', timezoneId, clockTime } = {}) {
   const served = await serve(0, { base });
   const server = served.server;
-  const url = app === 'crumbs' ? served.url + 'crumbs/' : served.url;
+  const url = served.url;
   const browser = await pw.chromium.launch({ args });
   const ctxOpts = phone
     ? { ...pw.devices['iPhone 13'], deviceScaleFactor: 1, colorScheme: dark ? 'dark' : 'light' }
