@@ -2,7 +2,7 @@
 // Your notes are not stored here; they live in IndexedDB on this device.
 // VERSION and FILES are written by tools/stamp-sw.mjs — run it after changing any app file.
 
-const VERSION = '212c6652cc4a';
+const VERSION = 'f6759f7ffbbe';
 const FILES = ["./","./css/app.css","./icons/favicon-32.png","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./js/charts.js","./js/core/ailimit.js","./js/core/crypto.js","./js/core/importer.js","./js/core/llm.js","./js/core/markdown.js","./js/core/merge.js","./js/core/search.js","./js/core/text.js","./js/core/util.js","./js/core/zip.js","./js/db.js","./js/editor.js","./js/icons.js","./js/main.js","./js/media.js","./js/render.js","./js/router.js","./js/store.js","./js/sync/backup.js","./js/sync/filesync.js","./js/sync/github.js","./js/sync/sync.js","./js/themes.js","./js/ui.js","./js/views/ai.js","./js/views/calendar.js","./js/views/common.js","./js/views/graph.js","./js/views/home.js","./js/views/insights.js","./js/views/lists.js","./js/views/object.js","./js/views/search.js","./js/views/settings.js","./js/views/tasks.js","./manifest.webmanifest"];
 
 const CACHE = 'mindloft-' + VERSION;

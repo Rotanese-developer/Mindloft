@@ -1,7 +1,9 @@
 // Mindloft — Home: space switcher, Brain Dump / Today, pinned, recent, types, tags.
 
 import * as S from '../store.js';
-import { h, ic, iconBtn, objRow, tagPill, emptyState, formatDateKey } from '../ui.js';
+import { h, ic, iconBtn, objRow, tagPill, emptyState, formatDateKey, btn } from '../ui.js';
+import { isConfigured } from '../sync/sync.js';
+import { fileSyncConfig } from '../sync/filesync.js';
 import { localDateKey } from '../core/util.js';
 import { go } from '../router.js';
 import { openBrainDump, openToday, spaceSwitcher, newObject } from './common.js';
@@ -29,6 +31,7 @@ export function homeView(ctx) {
     const tasks = S.allTasks().filter(t => !t.block.checked);
     const dueToday = tasks.filter(t => t.block.due && t.block.due <= today).length;
     page.appendChild(h('p', { class: 'home-date' }, formatDateKey(today)));
+    if (showSyncHint()) page.appendChild(syncHint());
     page.appendChild(h('div', { class: 'quick-tiles' },
       tile('brain', 'Brain Dump', 'Capture anything', () => openBrainDump(), 'violet'),
       tile('calendarDay', 'Today', 'Daily note', () => openToday(), 'amber'),
@@ -66,6 +69,23 @@ export function homeView(ctx) {
     b.addEventListener('click', () => go(`#/type/${encodeURIComponent(t.id)}`));
     b.addEventListener('contextmenu', e => { e.preventDefault(); if (t.id !== 'all') newObject(t.id); });
     return b;
+  }
+  // On a device where no sync is set up (for example a new iPhone), say how to bring
+  // the notes from your other devices here. Hidden for good once sync is on or dismissed.
+  function showSyncHint() {
+    if (isConfigured() || S.getLocalRaw('syncHintDismissed', false)) return false;
+    const fc = fileSyncConfig();
+    return !(fc.lastImport || fc.lastExport || fc.linkedName);
+  }
+  function syncHint() {
+    return h('section', { class: 'sync-hint', 'aria-label': 'Set up sync' },
+      h('span', { class: 'sync-hint-ico' }, ic('sync', { size: 20 })),
+      h('div', { class: 'sync-hint-body' },
+        h('strong', {}, 'Using Mindloft on another device too?'),
+        h('p', {}, 'Notes stay on each device until you turn on sync. Connect this device to see the same notes everywhere.'),
+        h('div', { class: 'btn-row' },
+          btn('Set up sync', { icon: 'sync', cls: 'primary', onClick: () => go('#/settings/sync') }),
+          btn('Not now', { cls: 'ghost', onClick: async () => { await S.setSetting('syncHintDismissed', true); render(); } }))));
   }
   function section(title, icon, body) { return h('section', { class: 'home-section' }, h('h2', { class: 'section-title' }, ic(icon, { size: 16 }), title), body); }
   function link(icon, label, hash) { const a = h('a', { class: 'home-link', href: hash }, ic(icon, { size: 16 }), label); return a; }

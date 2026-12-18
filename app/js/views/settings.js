@@ -434,7 +434,6 @@ function aiSec(page, ctx, re, offs) {
   if (curModel && !known.some(k => k.id === curModel)) known.unshift({ id: curModel, label: curModel });
   const modelSel = select([{ value: '', label: known.length ? 'Choose a model…' : 'Load the list first' }, ...known.map(m => ({ value: m.id, label: `${m.label}${m.free ? ' (free)' : ''}${m.note ? ' — ' + m.note : ''}` }))], curModel, async v => { await save({ models: { ...(aiSettings().models || {}), [pid]: v } }); re(); }, { 'aria-label': 'Model' });
   const custom = h('input', { class: 'input mono', placeholder: 'or type a model id', autocapitalize: 'off', spellcheck: 'false' });
-  const onlyFree = pid === 'openrouter';
   page.appendChild(group('Model',
     modelSel,
     h('div', { class: 'input-row' }, custom, btn('Use', { onClick: async () => { const v = custom.value.trim(); if (!v) return; await save({ models: { ...(aiSettings().models || {}), [pid]: v } }); re(); } })),
@@ -442,9 +441,9 @@ function aiSec(page, ctx, re, offs) {
       if (pid !== 'openrouter' && !cfg.keys?.[pid]) { toast('Save your key first.'); return; }
       const hide = toast('Loading models…', { duration: 20000 });
       try {
-        let list = await listModels(pid, cfg.keys?.[pid]);
-        if (onlyFree) list = list.filter(m => m.free).concat(list.filter(m => !m.free).slice(0, 60));
-        await save({ modelCache: { ...(aiSettings().modelCache || {}), [pid]: list.slice(0, 300) } });
+        // Keep the whole list (OpenRouter has hundreds): a paid model you want must not be cut off.
+        const list = await listModels(pid, cfg.keys?.[pid]);
+        await save({ modelCache: { ...(aiSettings().modelCache || {}), [pid]: list.slice(0, 2000).map(m => ({ id: m.id, label: m.label, free: m.free || undefined })) } });
         hide(); toast(`${list.length} models found`); re();
       } catch (e) { hide(); toast(e.message, { kind: 'error', duration: 6000 }); }
     } }),
@@ -614,8 +613,11 @@ function syncSec(page, ctx, re, offs) {
     const token = h('input', { class: 'input mono', type: 'password', placeholder: 'github_pat_…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
     const dev = h('input', { class: 'input', value: c?.deviceName || guessDevice() });
     page.appendChild(group('GitHub (encrypted) — works on every device',
+      h('div', { class: 'callout' },
+        h('strong', {}, 'Already syncing on another device?'),
+        h('p', {}, 'Skip steps 1 and 2. Fill in the ', h('strong', {}, 'same'), ' owner and repository as on that device, then an access token: the same one, or a new one made the same way (step 2). When asked, enter the ', h('strong', {}, 'same passphrase'), '. Don’t create a second repository.')),
       h('ol', { class: 'steps' },
-        h('li', {}, 'On github.com, create a new ', h('strong', {}, 'private'), ' repository (for example “mindloft-sync”). Leave it empty.'),
+        h('li', {}, h('strong', {}, 'First device only: '), 'on github.com, create a new ', h('strong', {}, 'private'), ' repository (for example “mindloft-sync”). Leave it empty.'),
         h('li', {}, 'Create a fine-grained personal access token: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate. Under “Repository access” choose ', h('em', {}, 'Only select repositories'), ' and pick that repository. Under “Permissions” set ', h('strong', {}, 'Contents: Read and write'), '. Pick an expiry date you are happy with.'),
         h('li', {}, 'Fill in the fields below on each device, with the same passphrase.')),
       field('Owner (your username)', owner), field('Repository', repo),

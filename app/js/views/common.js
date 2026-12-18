@@ -170,6 +170,7 @@ export function commands() {
     C('settings', 'Settings', 'settings', () => go('#/settings'), 'preferences options'),
     C('theme', 'Change theme', 'palette', () => go('#/settings/appearance'), 'dark light midnight navy font size appearance'),
     C('sync', 'Sync now', 'sync', async () => { const { syncNow } = await import('../sync/sync.js'); syncNow({ interactive: true }); }, 'github icloud backup'),
+    C('syncsetup', 'Set up sync on this device', 'cloud', () => go('#/settings/sync'), 'github connect device iphone phone computer windows link same notes everywhere'),
     C('backup', 'Download a backup', 'download', async () => { const { downloadBackup } = await import('../sync/backup.js'); downloadBackup(); }, 'export save zip'),
     C('import', 'Import from Capacities / Markdown', 'upload', () => go('#/settings/data'), 'import capacities markdown zip'),
     C('spaces', 'Manage spaces', 'space', () => go('#/settings/spaces'), 'workspace link'),

@@ -485,6 +485,13 @@ body.kb-open .obj-page { padding-bottom: calc(80px + var(--kb-off, 0px)); }
 .type-tile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); text-align: left; color: var(--text); min-width: 0; }
 .tt-name { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tt-count { color: var(--text-3); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.callout { border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 8px; padding: 10px 12px; margin: 4px 0 12px; }
+.callout p { margin: 4px 0 0; color: var(--text-2); font-size: 0.92rem; }
+.sync-hint { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--accent); border-radius: 14px; padding: 14px; margin: 0 0 14px; }
+.sync-hint-ico { color: var(--accent); flex: none; margin-top: 2px; }
+.sync-hint-body { min-width: 0; }
+.sync-hint-body p { margin: 4px 0 10px; color: var(--text-2); font-size: 0.92rem; }
+.sync-hint .btn-row { margin: 0; }
 .home-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 8px; }
 .home-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 0.88rem; font-weight: 550; }
 
